@@ -1,0 +1,34 @@
+server:
+  port: 80
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: route1
+          uri: lb://api-interface
+          predicates:
+            - Path=/api/**
+dubbo:
+  application:
+    name: api-gateway
+  protocol:
+    name: dubbo
+    port: -1
+  registry:
+    id: nacos-registry
+    address: nacos://nacos:8848
+
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: trace

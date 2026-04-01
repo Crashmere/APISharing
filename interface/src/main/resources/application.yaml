@@ -1,0 +1,15 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: api-interface
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+logging:
+  level:
+    # feign日志以什么级别监控哪个接口
+    org.example.cloud.service.PaymentFeignService: debug

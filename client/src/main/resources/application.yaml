@@ -1,0 +1,12 @@
+server:
+  port: 8001
+spring:
+  application:
+    name: api-client
+rt:
+  api:
+    client:
+      host: localhost
+      access-key: da7e986e157bf5fac5583838e59f24bd
+      secret-key: e98aeea2b301161a79e40ebd4745398b
+
